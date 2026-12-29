@@ -1,6 +1,6 @@
 # WebberWellness
 
-The public site is [https://www.webberwellness.com](https://www.webberwellness.com). It is hand-written HTML and CSS: a home page, two legal pages, and a 404 page. This file describes the site, the brand, and how a change goes live.
+The public site is [https://www.webberwellness.com](https://www.webberwellness.com). It is hand-written HTML and CSS: a home page, The Wellness Formula page, a guides list, the insomnia guide, two legal pages, and a 404 page. This file describes the site, the brand, and how a change goes live.
 
 ## About
 
@@ -13,16 +13,16 @@ The about section calls them “a father and son team” with “more than 35 ye
 
 ## What the site offers
 
-The home page leads with Ask ANA, then “Work with us”. That intro reads: “Consulting, retreats and coaching, shaped by The Wellness Formula.”
+The home page leads with Ask ANA, then “Work with us”. That intro reads: “Consulting and partnerships, shaped by The Wellness Formula.”
 
 | Offer | How the page describes it | Contact |
 | --- | --- | --- |
 | Ask ANA | Advanced Naturopathic Assistant for everyday wellbeing. Details under [Ask ANA](#ask-ana). | [App Store](https://apple.co/4xN2mFh) |
 | Spa and hospitality consulting | Selective collaborations: auditing of wellness and spa facilities, and development of new wellness centres. | drchase@webberwellness.com |
 | Hetki sauna partnership | The authentic Finnish sauna experience for a home or retreat. WebberWellness represents Hetki in the Indian Ocean region. | chad@webberwellness.com |
-| Retreats | Small-group retreats inspired by The Wellness Formula, planned for 2027, with personal guidance from Dr Chase. | drchase@webberwellness.com |
-| Coaching | An online coaching programme for aspiring coaches and wellness professionals, so they can implement the Wellness Formula method with their clients. | drchase@webberwellness.com |
 | Journal | Mindfulness, movement, nutrition, breathing, hydrotherapy, sleep and rejuvenation, published on Substack. | [wellnessformula.substack.com](https://wellnessformula.substack.com/) |
+
+Retreats and coaching are not on the page at the moment. They may return later.
 
 The page also includes a breathing guide (“Begin with a breath”) and a three-step “day with ANA”: sunrise Breath, morning Move, afternoon Mind.
 
@@ -103,7 +103,11 @@ The stacks are `--head: "Montserrat", system-ui, sans-serif` and `--body: "Open 
 ├── privacy-policy.html            Privacy policy for the app
 ├── terms-conditions.html          Terms for the app
 ├── 404.html                       Unknown-URL page
+├── wellness-formula/index.html    The Wellness Formula page
+├── guides/index.html              Guides list
+├── guides/insomnia/index.html     Insomnia guide, full text with references
 ├── styles.css                     All layout and brand CSS
+├── new-pages.css                  Extra CSS for the formula and guide pages, and the home page formula panel
 ├── CNAME                          Custom domain: www.webberwellness.com
 ├── robots.txt                     Crawler rules and the sitemap URL
 ├── sitemap.xml                    Public page URLs
@@ -112,6 +116,8 @@ The stacks are `--head: "Montserrat", system-ui, sans-serif` and `--body: "Open 
 │   ├── montserrat.woff2           Heading font
 │   └── open-sans.woff2            Body font
 ├── img/                           Web-ready images for the live site. See below.
+│   ├── formula/                   lake.webp, book-cover.webp
+│   ├── guides/                    walk.webp, sea-night.webp
 │   ├── journal/                   mind.webp, food.webp, sleep.webp (800×450)
 │   └── pillars/                   mind, food, breath, sleep as WebP; move.svg
 ├── images/                        Originals kept for possible later use.
@@ -132,6 +138,9 @@ Two files in `img/` are not referenced by any page: `phone1.webp` and `phone6.we
 | URL | File | Role |
 | --- | --- | --- |
 | `/` | `index.html` | Home page. `lang="en-GB"`. |
+| `/wellness-formula/` | `wellness-formula/index.html` | The Wellness Formula: the five parts, constitution types and the book. Header: “The Formula”. |
+| `/guides/` | `guides/index.html` | Guides list. Not in the main menu: readers find it from The Wellness Formula page. |
+| `/guides/insomnia/` | `guides/insomnia/index.html` | Insomnia guide. The full version, with every reference. |
 | `/privacy-policy.html` | `privacy-policy.html` | Privacy policy. Last updated 22 September 2026. |
 | `/terms-conditions.html` | `terms-conditions.html` | Terms. Last updated 22 September 2026. |
 | Any unknown path | `404.html` | Served by GitHub Pages. `noindex`. Not listed in the sitemap. |
@@ -147,13 +156,13 @@ On the legal pages the product is still called the “Wellness app” (the terms
 | `#top` | Hero. “Live life well. A wiser approach to wellbeing.” App Store badge and Dr Chase’s photo. |
 | `#breath` | “Begin with a breath”, including the breathing guide. |
 | `#day` | “A day with ANA”: 06:30 Breath, 07:30 Move, 17:30 Mind. Header: “A day with ANA”. |
-| `#pillars` | The Wellness Formula and the five pillars. Header: “The Formula”. |
+| `#pillars` | The Wellness Formula and the five pillars, with a panel linking to `/wellness-formula/`. |
 | `#about` | “Meet the team”. Linked as “About” from the legal pages and the 404 page. |
-| `#work` | Spa consulting, Hetki, retreats, coaching, and a journal card. Header: “Work with us”. |
+| `#work` | Spa consulting and Hetki. Header: “Work with us”. |
 | `#journal` | Three latest Substack posts. Header: “Journal”. |
 | `#get-ana` | Closing download block and the full pricing line. Linked as “App” from the legal pages and the 404 page. |
 
-Other ids, for the interface rather than the menu: `#main` (skip link), `#nav` (the menu), `#breath-anim`, `#breath-live`, `#breath-pause`, and `#journal-card` (the journal card inside `#work`).
+Other ids, for the interface rather than the menu: `#main` (skip link), `#nav` (the menu), `#breath-anim`, `#breath-live`, and `#breath-pause`.
 
 The header **Get the App** button goes to the App Store, not to `#get-ana`.
 
@@ -170,9 +179,9 @@ GitHub Pages serves the site from the `main` branch. `.github/workflows/static.y
 
 `robots.txt` allows every crawler and names `https://www.webberwellness.com/sitemap.xml`.
 
-`sitemap.xml` lists three URLs:
+`sitemap.xml` lists six URLs:
 
-- `https://www.webberwellness.com/` with `<lastmod>2026-11-05</lastmod>`
+- `https://www.webberwellness.com/`, `/wellness-formula/`, `/guides/` and `/guides/insomnia/`, each with `<lastmod>2026-12-29</lastmod>`
 - `https://www.webberwellness.com/privacy-policy.html` (no `lastmod`)
 - `https://www.webberwellness.com/terms-conditions.html` (no `lastmod`)
 
@@ -198,7 +207,7 @@ Save page images as WebP in `img/`. Files that are already not WebP, and should 
 
 `.card img` sets `aspect-ratio: 16/10` and `object-fit: cover`, so card photos should be about 16:10. Today those are `hospitality.webp` at 1000×600 (about 96 KB) and `hetki-sauna.webp` at 1000×596 (about 136 KB). Journal cards use `aspect-ratio: 16/9`; the three files in `img/journal/` are 800×450. The pillar WebP files are 800×800. Move is `img/pillars/move.svg`. The hero crop is square: `chase-hero.webp` is 900×900. Phone screens display at about 240 pixels wide (`min(240px, 70%)`).
 
-Aim for under about 200 KB a picture. `chase-hero.webp` is the current file over that line, at about 266 KB.
+Aim for under about 200 KB a picture. Two files are over that line: `chase-hero.webp` at about 266 KB and `guides/sea-night.webp` at about 255 KB.
 
 Give every `<img>` a `width` and a `height`, and alt text that describes the picture. The logo, the pillar art and the journal thumbnails currently use empty alt, because the heading beside them carries the words.
 
